@@ -1,0 +1,6 @@
+{
+  "name": "Indestructible Dam: Hydro Operations",
+  "description": "Two-dam open-world hydroelectric operations, underground level-330 valve network, pumping & water treatment plant, power grid, ROV underwater repair, and multi-stage disaster survival simulator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

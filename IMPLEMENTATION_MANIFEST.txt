@@ -1,0 +1,171 @@
+DAM DISASTER! — FRESHWATER ECOSYSTEM & TWO-DAM ACCESS UPGRADE
+
+SOURCE
+- Updated the canonical root project source from the uploaded archive.
+- The nested dam_redesign_work snapshot and unrelated project files were preserved unchanged.
+
+IMPLEMENTED CHANGES
+1. src/game/UnderwaterEcosystem.ts
+   - Expanded the fish catalogue to 54 freshwater species.
+   - Increased detailed near-field schooling agents from 96 to 320.
+   - Added a primary-reservoir habitat/boid zone in addition to the existing secondary-reservoir and legacy downstream zones.
+   - Added a one-million-animal statistical population model, initially split 500,000 / 500,000 between the Primary and Secondary Reservoirs.
+   - Added slow population response by trophic guild (forage, herbivore, omnivore, predator) based on habitat health, dissolved oxygen, turbidity and seasonal variation.
+   - Added reservoir-specific temperature, dissolved oxygen, turbidity and habitat-health tracking.
+   - Added oxygen-sensitive fish behaviour.
+   - Added instanced freshwater turtles, mussels, snails and shrimp; extended submerged vegetation into the Primary Reservoir.
+   - Reduced fish material reflectance and toned down biofilm lighting for a more natural freshwater appearance.
+
+2. src/game/DamEngine.ts
+   - Supplies the Primary and Secondary Reservoir live water surfaces to the ecosystem simulation.
+   - Reports the modeled aquatic population in the existing aquatic-wildlife telemetry field.
+   - Makes the two new Secondary Dam ladders climbable continuously with Space; W remains available for staircase movement. Existing ladder behaviours remain intact.
+   - New ladder interaction prompts explain the Space climbing control without teleporting the player.
+
+3. src/game/worldBuilder.ts
+   - Added a physical, walkable, supported crest connector bridge between the Primary Dam crest (Y=104) and Main/Secondary Dam crest (Y=70.2), approximately 370.5 m in game-world span.
+   - Added six grounded support piers, through-truss members, guardrails, edge lighting, ramp navigation and collision barriers.
+   - Added two new fixed Secondary Dam access ladders (left and right), connected to the existing ladder controller.
+   - Added two broad Secondary Dam staircases (left and right), each with 200 instanced visible treads, handrails, collision strips and walkable ramp profiles.
+   - Added lower approach landings/ramps and location labels.
+   - Existing Canyon Service Highway, existing Primary Dam ladder, existing EMV ladder, dams, powerplant and other world features were preserved.
+
+4. src/game/__tests__/damImpactAndReconstruction.test.ts
+   - Updated the existing fish-boid test context for the added Primary Reservoir water level and oxygen parameter.
+
+POPULATION / PERFORMANCE NOTE
+- The ecosystem represents 1,000,000 fish as a population/cohort simulation, initially 500,000 in each target reservoir.
+- 420 fish are active, individually simulated near-field boid agents; distant populations are represented statistically rather than rendering one million independent 3D models. This is intentional to protect mobile performance.
+- Population counts may change gradually as the habitat, oxygen, turbidity and seasonal model changes.
+
+VALIDATION
+- Parsed all 31 TypeScript/TSX source files with the installed TypeScript transpiler: PASS (zero syntax diagnostics).
+- Geometry sanity calculations for bridge span/slope, ladder heights, stair risers and population split: PASS.
+- npm install --ignore-scripts --no-audit --no-fund: NOT COMPLETED (timed out in this environment).
+- npm run lint: BLOCKED because dependencies are not installed; TypeScript could not resolve vite/client.
+- npm run build: BLOCKED because Vite is not installed in this environment.
+- Browser runtime, visual appearance, and in-game navigation: NOT VERIFIED here.
+
+This archive is a source implementation update, not a claim that a full dependency-backed build or interactive playtest passed.
+
+FOLLOW-UP VISIBLE ACCESS / WILDLIFE / DIVE UPDATE (2026-11-26)
+5. Main-dam access visibility
+   - Added high-contrast yellow safety-edge strips to every stair tread and brighter safety rails so the two stair flights read clearly against the concrete dam.
+   - Added visible access landing sign panels. Kept the two left/right ladders, two left/right staircases, and single crest bridge; no additional access routes were introduced.
+6. Crocodilians
+   - Added eight visible low-poly freshwater crocodiles, distributed between the Primary and Secondary Reservoir habitats.
+   - Added subtle swimming drift and surface bobbing; models are grouped under the underwater ecosystem root and share geometry/materials for mobile efficiency.
+7. Mobile diving
+   - Added a contextual DIVE / SURFACE touch control while the player is swimming.
+   - The control toggles the existing buoyancy-based underwater movement; keyboard Shift dive remains supported. The control automatically resets when the player leaves water.
+8. Turbine discharge
+   - Retained the existing five shader-animated turbine ejection streams and tailrace boil rings, driven by live turbine operating state and flow intensity. No new valves or valve props were added beneath the turbine outlets.
+
+FOLLOW-UP VALIDATION
+- ZIP integrity checked after packaging.
+- TypeScript/TSX syntax transpilation checked with the globally installed TypeScript transpiler.
+- Dependency-backed build and browser/in-game visual playtest remain unverified in this environment; verify the visible stairs, crocodile placement, and touch DIVE/SURFACE control on the target device.
+
+250-DISASTER EVENT CATALOGUE & 15-MINUTE EVENT DIRECTOR (2026-11-27)
+9. Added src/game/disasterCatalog.ts with exactly 250 individually named scenarios across 18 categories:
+   Geological, Hydrological, Dam Structure, Severe Weather, Climate, Powerplant, Electrical,
+   Ecosystem, Wildfire, Biological Wildlife, Industrial Chemical, Infrastructure Transport,
+   Human-Caused Accidents, Fire Pressure Incidents, Water Treatment Supply, Environmental,
+   Extraordinary, and Cascading Mega-Disasters.
+10. Each catalogue record carries the requested common structure:
+    cause, impact, mechanism, function, damage, effects, aftermath, structuralDamage,
+    category, unique animation signature, and collapse eligibility.
+11. The disaster control tablet now lists all 250 scenarios in a scrollable catalogue.
+12. Every triggered catalogue event receives a 900-second (15-minute) simulation lifecycle:
+    0-2 min warning; 2-6 min active impact; 6-11 min damage progression;
+    11-14 min critical assessment; 14-15 min recovery/aftermath.
+13. Automatic event selection draws from the complete 250-event catalogue. Difficulty settings
+    now space events farther apart to avoid constant overlapping 15-minute events.
+14. Condition-aware collapse risk is recalculated from current dam integrity, normalized reservoir
+    level, active underwater leaks and power availability. Only structurally relevant categories
+    are eligible for structural-risk escalation; collapse is not guaranteed.
+15. Active-event telemetry now exposes category, progress, collapse-risk estimate, mechanism,
+    animation signature, cause, impact, function, damage and aftermath fields.
+
+VALIDATION FOR THIS UPDATE
+- Exactly 250 unique catalogue records counted in source.
+- TypeScript/TSX transpilation syntax check: 32 files, zero syntax diagnostics.
+- Full `tsc --noEmit` / Vite build: not run successfully because project dependencies are not
+  installed in this environment (the compiler reports missing vite/client types).
+- Browser runtime and visual playtest: not verified.
+- Important visual scope: each event has a unique authored animation signature and category-specific
+  effect description, but this update does not create 250 separate bespoke 3D animation asset sets.
+  Existing world callbacks remain active for legacy supported hazards; additional catalogue entries
+  are integrated through the event registry, telemetry, lifecycle and condition assessment.
+
+
+COMPLETE TWIN-DAM WATER-SYSTEM REDESIGN (2026-12-10)
+16. Exact geographical sequence implemented in the canonical root project:
+    LAKE -> PRIMARY DAM -> PRIMARY RESERVOIR -> SECONDARY DAM ->
+    SECONDARY RESERVOIR -> GIANT DOWNSTREAM WATER BODIES.
+    The sequence follows the existing world Z-axis and retains the existing two dam locations.
+17. Primary Dam architectural enlargement (src/game/worldExpansion.ts):
+    - Retained the existing Primary Dam gates, controls, spillway effects and crest access.
+    - Extended the concrete wall down to the new foundation datum and added broad abutment wings.
+    - Added reinforced downstream buttress piers and concrete toe/foundation blocks.
+    - Extended the walkable crest road, floor zones and guardrails across the enlarged wings.
+    - Primary Dam now spans approximately 300 world units across the valley, with a 72-unit
+      crest-to-foundation wall body and crest at Y=104.
+18. Secondary Dam identity (existing main dam / powerplant structure):
+    - Preserved the existing independent dam wall, five-turbine powerplant, control room,
+      Level-330 emergency valves, access staircases, ladders and crest connector.
+    - Updated player-facing labels, minimap labels, tablet labels, camera zones and event text
+      from Main Dam to Secondary Dam where those references identify the downstream dam.
+    - Added a dedicated SECONDARY DAM / POWERHOUSE & LEVEL-330 CONTROL crest sign.
+    - Kept its existing approximately 240-unit span and Y=70.2 crest; it remains visibly
+      smaller in overall span/structural footprint than the enlarged Primary Dam.
+19. Distinct water surfaces and terrain regions (src/game/worldBuilder.ts):
+    - Lake: existing upstream lake surface at approximately Z=-516, before the Primary Dam.
+    - Primary Reservoir: separate water surface bounded approximately by Z=-245..-43,
+      between the Primary Dam and Secondary Dam; retains its live reservoir-level control.
+    - Secondary Reservoir: new separate water surface covering the tailrace/outlet and
+      secondary basin from approximately Z=-8..205. It meets the giant downstream surface
+      at Z=205 to preserve continuous water appearance and the existing turbine tailrace.
+    - Giant Downstream Water Bodies: the downstream water surface is now a separate mesh
+      spanning approximately Z=205..430, with a wider downstream terrain basin.
+    - Terrain, location naming, water detection and underwater camera regions were updated
+      to recognize the six-part sequence.
+20. Hydraulic / gameplay integration (src/game/DamEngine.ts and hydroSimulation.ts):
+    - Primary Dam outflow continues through the existing connecting gorge into the Primary
+      Reservoir; the existing Secondary Dam turbines and Level-330 discharge remain intact.
+    - Secondary Reservoir and giant downstream water surfaces follow the existing downstream
+      river surge level, maintaining continuity during flood and recovery events.
+    - Updated swimming, buoyancy, underwater camera, oxygen-depth checks, telemetry,
+      reflection capture visibility and water-level reset/update paths for the new surface.
+    - Existing turbine ejection streams and tailrace boil rings are retained; the new secondary
+      water surface begins at the tailrace so the existing turbine discharge visuals remain over water.
+    - Rescue-boat steering bounds were expanded for the Secondary Reservoir and giant downstream
+      water bodies, with basin-aware lateral limits.
+21. Freshwater ecosystem remapping (src/game/UnderwaterEcosystem.ts):
+    - Existing primary-reservoir fish, schools, spatial chunks, crocodiles, turtles, benthic
+      organisms, vegetation, substrate and underwater particles now occupy the Primary Reservoir.
+    - Existing secondary-reservoir wildlife and habitat systems now occupy the Secondary Reservoir.
+    - Existing distant downstream fish/particle cohort remains in the downstream water region.
+    - Existing 54-species catalogue, statistical population model, instancing and mobile-oriented
+      simulation approach were retained; no one-million individual 3D animal meshes were added.
+22. World presentation updates:
+    - Updated TacticalMinimap bounds and water-body overlays to show the Lake, both reservoirs,
+      both dams and giant downstream water bodies.
+    - Extended the existing downstream watchtower caissons and footings to the deeper giant-water
+      basin floor so the observation structure remains supported.
+    - Updated dam/reservoir names in the tablet, telemetry, camera/fleet descriptions,
+      structural-health labels and disaster/cinematic text where applicable.
+
+VALIDATION FOR THE 2026-12-10 REDESIGN
+- TypeScript/TSX syntax transpilation: 34 files parsed, zero syntax diagnostics.
+- Static source checks: PASS for the secondary water mesh creation/return, engine wiring,
+  six location labels, primary dam abutment enlargement, and primary/secondary ecology remapping.
+- npm install --ignore-scripts --no-audit --no-fund: timed out in this environment.
+- Full dependency-backed TypeScript type-check, Vite build, unit-test run, browser runtime and
+  in-game visual/navigation playtest: NOT VERIFIED because dependencies could not be installed.
+- The new secondary water surface shares the existing downstream surge level; this update does
+  not introduce a separate independent secondary-reservoir storage equation.
+- This structural redesign does not add the previously discussed separate ocean ecosystem or
+  a new exactly-21-primary-reservoir-hazard encounter module; those remain separate follow-up work.
+- The original ZIP's nested dam_redesign_work snapshot and unrelated assets/files are preserved
+  unchanged; the canonical root src/ project is the updated implementation.
